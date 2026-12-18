@@ -1,0 +1,15 @@
+# Credenciales y entorno local: nunca subir
+.env
+.venv/
+venv/
+
+# Python / Django
+__pycache__/
+*.pyc
+*.sqlite3
+staticfiles/
+media/
+
+# Sistema
+.DS_Store
+Thumbs.db
