@@ -1,11 +1,3 @@
-"""
-Configuración del proyecto rutaSurAPI.
-
-Los valores sensibles (SECRET_KEY, contraseña de la base de datos) se leen
-desde variables de entorno o desde el archivo .env. No se escriben en el código.
-Ver .env.example para la lista completa.
-"""
-
 import os
 from datetime import timedelta
 from pathlib import Path
@@ -86,7 +78,10 @@ DATABASES = {
         "PASSWORD": os.environ.get("DB_PASSWORD", ""),
         "HOST": os.environ.get("DB_HOST", "127.0.0.1"),
         "PORT": os.environ.get("DB_PORT", "3306"),
-        "OPTIONS": {"charset": "utf8mb4"},
+        "OPTIONS": {
+            "charset": "utf8mb4",
+            "init_command": "SET sql_mode='STRICT_TRANS_TABLES'",
+        },
     },
 }
 
@@ -124,9 +119,6 @@ REST_FRAMEWORK = {
     ],
 }
 
-# ---------------------------------------------------------------------------
-# JSON Web Tokens (SimpleJWT)
-# ---------------------------------------------------------------------------
 SIMPLE_JWT = {
     "ACCESS_TOKEN_LIFETIME": timedelta(minutes=30),
     "REFRESH_TOKEN_LIFETIME": timedelta(days=1),
